@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MAISON ÉLITE — Demande de devis</title>
+<style>
+:root{--ink:#171713;--gold:#b99a61;--paper:#fbfaf6;--muted:#77736b;--line:#e8e2d8}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 Arial,sans-serif}
+header{background:#171713;color:white;padding:22px max(22px,calc((100% - 1040px)/2));display:flex;justify-content:space-between;align-items:center}
+.brand{font:22px Georgia;letter-spacing:.13em}.brand small{display:block;text-align:center;color:var(--gold);font:10px Arial;letter-spacing:.28em}
+header span{font-size:12px;color:#d9d2c5}
+main{max-width:1040px;margin:48px auto;padding:0 20px}.intro{max-width:720px;margin-bottom:28px}.eyebrow{color:var(--gold);font-size:11px;font-weight:bold;letter-spacing:.2em}
+h1{font:clamp(34px,5vw,52px)/1.1 Georgia;font-weight:normal;margin:12px 0}
+p{color:var(--muted)}.panel{background:white;border:1px solid var(--line);padding:28px;border-radius:8px;box-shadow:0 8px 30px #00000008}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}label{display:block;font-size:13px;font-weight:bold;margin-bottom:6px}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:4px;background:white;font:15px Arial;color:var(--ink)}
+textarea{min-height:110px;resize:vertical}.field{margin-bottom:16px}.wide{grid-column:1/-1}
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.services label{font-weight:normal;border:1px solid var(--line);padding:12px;border-radius:4px;display:flex;gap:10px;align-items:center}.services input{width:auto}
+.quote{background:#f5f1e8;padding:18px;border-left:3px solid var(--gold);margin:18px 0}.quote strong{font:28px Georgia}.notice{font-size:12px}
+button{background:var(--gold);color:#171713;border:0;padding:15px 22px;font-weight:bold;letter-spacing:.08em;cursor:pointer;border-radius:3px}
+button:disabled{opacity:.5;cursor:wait}.success,.error{display:none;padding:14px;margin-top:16px;border-radius:4px}.success{background:#edf5ed;color:#23522a}.error{background:#fff0ee;color:#8a2c20}
+footer{padding:30px 20px;text-align:center;color:var(--muted);font-size:12px}
+@media(max-width:650px){header span{display:none}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.panel{padding:18px}.services{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><div class="brand">MAISON ÉLITE<small>CONCIERGERIE</small></div><span>PARIS & ÎLE-DE-FRANCE</span></header>
+<main>
+<section class="intro"><div class="eyebrow">VOTRE PROJET COMMENCE ICI</div><h1>Demandez votre devis personnalisé.</h1><p>Propriétaire, hôte, agence ou investisseur : présentez-nous votre logement et vos besoins. Nous vous répondrons avec une proposition adaptée.</p></section>
+<form class="panel" id="quoteForm">
+<div class="grid">
+<div class="field"><label for="profile">Votre profil *</label><select id="profile" name="profile" required><option value="">Sélectionner</option><option>Propriétaire</option><option>Hôte Airbnb / Booking</option><option>Agence immobilière</option><option>Investisseur</option><option>Autre professionnel</option></select></div>
+<div class="field"><label for="name">Nom et prénom *</label><input id="name" name="name" required autocomplete="name"></div>
+<div class="field"><label for="company">Société (facultatif)</label><input id="company" name="company"></div>
+<div class="field"><label for="email">E-mail *</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+<div class="field"><label for="phone">Téléphone *</label><input id="phone" name="phone" type="tel" required autocomplete="tel"></div>
+<div class="field"><label for="city">Ville / code postal *</label><input id="city" name="city" required></div>
+<div class="field"><label for="type">Type de logement *</label><select id="type" name="type" required><option value="">Sélectionner</option><option value="studio">Studio / T1</option><option value="t2">T2</option><option value="t3">T3</option><option value="t4">T4 et plus</option><option value="other">Autre</option></select></div>
+<div class="field"><label for="surface">Surface (m²)</label><input id="surface" name="surface" type="number" min="1" max="2000"></div>
+<div class="field"><label for="rooms">Nombre de chambres</label><input id="rooms" name="rooms" type="number" min="0" max="100"></div>
+<div class="field"><label for="bathrooms">Nombre de salles de bain</label><input id="bathrooms" name="bathrooms" type="number" min="0" max="100"></div>
+<div class="field"><label for="units">Nombre de logements</label><input id="units" name="units" type="number" min="1" value="1"></div>
+<div class="field"><label for="frequency">Fréquence souhaitée</label><select id="frequency" name="frequency"><option>Ponctuelle</option><option>Plusieurs fois par semaine</option><option>Hebdomadaire</option><option>Mensuelle</option><option>À définir</option></select></div>
+<div class="field wide"><label>Prestations souhaitées *</label><div class="services">
+<label><input type="checkbox" name="services" value="Ménage"> Ménage et préparation</label>
+<label><input type="checkbox" name="services" value="Coordination"> Coordination des interventions</label>
+<label><input type="checkbox" name="services" value="Linge"> Gestion du linge</label>
+<label><input type="checkbox" name="services" value="Blanchisserie"> Blanchisserie</label>
+<label><input type="checkbox" name="services" value="Accompagnement régulier"> Accompagnement régulier</label>
+</div></div>
+<div class="field wide"><label for="start">Date de démarrage souhaitée</label><input id="start" name="start" type="date"></div>
+<div class="field wide"><label for="message">Précisions sur votre besoin</label><textarea id="message" name="message" placeholder="Décrivez votre logement, votre organisation et vos attentes…"></textarea></div>
+<div class="field wide"><label style="font-weight:normal"><input type="checkbox" name="consent" required style="width:auto"> J'accepte que MAISON ÉLITE utilise ces informations pour répondre à ma demande de devis. *</label></div>
+</div>
+<div class="quote"><div class="eyebrow">ESTIMATION INDICATIVE DU MÉNAGE</div><strong id="estimate">À déterminer</strong><p id="estimateText" class="notice">Sélectionnez le type de logement et la prestation ménage pour afficher une estimation.</p><p class="notice">Tarifs indicatifs, sous réserve de validation après étude du logement et confirmation des coûts partenaires. Les autres prestations sont proposées sur devis.</p></div>
+<button id="submitBtn" type="submit">ENVOYER MA DEMANDE</button>
+<div class="success" id="success"></div><div class="error" id="error"></div>
+<p class="notice">Les informations sont utilisées uniquement pour traiter votre demande. Politique de confidentialité et mentions légales à compléter avant mise en production.</p>
+</form>
+</main><footer>MAISON ÉLITE CONCIERGERIE · contact.maisonelite@gmail.com · Paris et Île-de-France</footer>
+<script>
+const prices={studio:39,t2:49,t3:59};
+const type=document.getElementById('type'), estimate=document.getElementById('estimate'), estimateText=document.getElementById('estimateText');
+function updateEstimate(){
+ const cleaning=document.querySelector('input[name="services"][value="Ménage"]').checked;
+ const p=prices[type.value];
+ if(!cleaning){estimate.textContent='À déterminer';estimateText.textContent='Sélectionnez la prestation ménage pour afficher une estimation.';return}
+ if(p){estimate.textContent=p+' €';estimateText.textContent='Estimation indicative pour une intervention de ménage, à confirmer après étude.'}
+ else {estimate.textContent='Sur devis';estimateText.textContent='Ce type de logement nécessite une étude personnalisée.'}
+}
+type.addEventListener('change',updateEstimate);document.querySelectorAll('input[name="services"]').forEach(x=>x.addEventListener('change',updateEstimate));
+document.getElementById('quoteForm').addEventListener('submit',async e=>{
+ e.preventDefault();const form=e.currentTarget,btn=document.getElementById('submitBtn'),ok=document.getElementById('success'),err=document.getElementById('error');ok.style.display='none';err.style.display='none';
+ if(![...form.querySelectorAll('input[name="services"]')].some(x=>x.checked)){err.textContent='Veuillez sélectionner au moins une prestation.';err.style.display='block';return}
+ const data=Object.fromEntries(new FormData(form).entries());data.services=[...form.querySelectorAll('input[name="services"]:checked')].map(x=>x.value);
+ data.estimate=(data.services.includes('Ménage')&&prices[data.type])?prices[data.type]+' €':(data.services.includes('Ménage')?'Sur devis':'Non demandée');
+ btn.disabled=true;btn.textContent='ENVOI EN COURS…';
+ try{
+  const res=await fetch('/api/quote',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  const result=await res.json();if(!res.ok)throw new Error(result.error||'Impossible d’enregistrer la demande.');
+  ok.textContent='Merci ! Votre demande a bien été enregistrée sous la référence '+result.reference+'. '+(result.emailSent?'Un e-mail de confirmation a été envoyé.':'La confirmation par e-mail est en attente ; notre équipe dispose de votre demande.');
+  ok.style.display='block';form.reset();updateEstimate();
+ }catch(ex){err.textContent=ex.message+' Vous pouvez aussi nous écrire à contact.maisonelite@gmail.com.';err.style.display='block'}
+ finally{btn.disabled=false;btn.textContent='ENVOYER MA DEMANDE'}
+});
+</script></body></html>
