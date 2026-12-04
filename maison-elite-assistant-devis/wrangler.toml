@@ -2,7 +2,12 @@ name = "maison-elite-assistant-devis"
 main = "worker.js"
 compatibility_date = "2026-12-01"
 
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
 [[d1_databases]]
 binding = "DB"
 database_name = "maison-elite-devis"
-database_id = "REMPLACER_PAR_ID_D1"
+database_id = "A_REMPLACER_PAR_ID_D1"
