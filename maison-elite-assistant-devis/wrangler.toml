@@ -1,0 +1,8 @@
+name = "maison-elite-assistant-devis"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "maison-elite-devis"
+database_id = "REMPLACER_PAR_ID_D1"
