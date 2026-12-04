@@ -31,6 +31,7 @@ export default {
    const {results}=await env.DB.prepare("SELECT reference,created_at,status,profile,name,email,phone,city,type,services,estimate FROM quotes ORDER BY created_at DESC LIMIT 200").all();
    return json({quotes:results});
   }
+  if (env.ASSETS) return env.ASSETS.fetch(req);
   return new Response("MAISON ÉLITE — API opérationnelle",{headers:cors});
  }
 };
