@@ -10,4 +10,4 @@ run_worker_first = ["/api/*"]
 [[d1_databases]]
 binding = "DB"
 database_name = "maison-elite-devis"
-database_id = "A_REMPLACER_PAR_ID_D1"
+database_id = "cbdaaed8-9b17-4a0b-ae99-e1532ad5faed"
